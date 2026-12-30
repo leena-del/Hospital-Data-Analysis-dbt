@@ -1,0 +1,96 @@
+version: 2
+
+# Source configuration
+sources:
+  - name: kaggle_data
+    schema: public
+    tables:
+      - name: patient
+        description: >
+          Raw patient data sourced from the Kaggle dataset.
+          Contains demographic, clinical, cost, and satisfaction information.
+
+# Model documentation and tests
+models:
+  - name: my_first_dbt_model
+    description: >
+      Cleaned and transformed patient dataset with standardized
+      formats for hospital analytics, reporting, and dashboards.
+
+    columns:
+      - name: patient_id
+        description: >
+          Unique patient identifier stored as text.
+          Ensures traceability back to the source system.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: age
+        description: >
+          Age of the patient in years.
+          Expected range is 0 to 120.
+        data_tests:
+          - not_null
+
+      - name: gender
+        description: >
+          Gender encoded numerically:
+          0 = Female, 1 = Male.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: cost
+        description: >
+          Hospital procedure cost.
+        data_tests:
+          - not_null
+
+      - name: length_of_stay
+        description: >
+          Length of hospital stay expressed in words.
+        data_tests:
+          - not_null
+
+      - name: readmission
+        description: >
+          Readmission status:
+          0 = Readmitted, 1 = Not readmitted.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: outcome
+        description: >
+          Clinical outcome after the procedure.
+        data_tests:
+          - not_null
+
+      - name: satisfaction
+        description: >
+          Patient satisfaction level converted into
+          descriptive text.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Very Dissatisfied
+                  - Dissatisfied
+                  - Neutral
+                  - Satisfied
+                  - Very Satisfied
+                  - Unknown
+
+  - name: my_second_dbt_model
+    description: >
+      Retrieves records for patient ID 1 from
+      my_first_dbt_model using the dbt ref function.
+
+    columns:
+      - name: patient_id
+        description: Patient identifier.
+        data_tests:
+          - not_null

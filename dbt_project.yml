@@ -1,0 +1,25 @@
+# Hospital Data Analysis dbt Project
+
+name: 'my_project'
+version: '1.0.0'
+
+# dbt connection profile
+profile: 'my_project'
+
+# Project directories
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Directories removed by dbt clean
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Model configuration
+models:
+  my_project:
+    +materialized: view
